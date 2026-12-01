@@ -105,8 +105,9 @@ namespace FeedBridge.Services
 
                 await _configInitTask;
                 var posterUrl = _client.GetImageUrl("w500", media.PosterPath);
+                var backdropUrl = _client.GetImageUrl("w500", media.BackdropPath);
 
-                return new TmdbMediaInfo(posterUrl.AbsoluteUri, media.VoteAverage, media.GenreIds, titleInfo);
+                return new TmdbMediaInfo(posterUrl.AbsoluteUri, backdropUrl.AbsoluteUri, media.VoteAverage, media.GenreIds, titleInfo);
             }
             catch (Exception ex)
             {

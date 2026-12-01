@@ -109,6 +109,7 @@ namespace FeedBridge.Services
                         Language = _rssItemPropExtractor.GuessLanguage(item.Title),
                         ReleaseYear = releaseYear,
                         PosterUrl = mediaInfo?.PosterUrl,
+                        BackdropUrl = mediaInfo?.BackdropUrl,
                         Rate = mediaInfo?.Rate,
                         TitleInfo = mediaInfo?.TitleInfo,
                         Genres = mediaInfo != null ? _movieGenres
@@ -127,6 +128,7 @@ namespace FeedBridge.Services
                         Language = _rssItemPropExtractor.GuessLanguage(item.Title),
                         Season = _rssItemPropExtractor.ExtractSeasonEpisode(item.Title),
                         PosterUrl = mediaInfo?.PosterUrl,
+                        BackdropUrl= mediaInfo?.BackdropUrl,
                         Rate = mediaInfo?.Rate,
                         TitleInfo = mediaInfo?.TitleInfo,
                         Genres = mediaInfo != null ? _tvGenres
