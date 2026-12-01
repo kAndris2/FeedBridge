@@ -51,7 +51,8 @@ namespace FeedBridge
             var jsonContent = JsonSerializer.Serialize(catalogItems, new JsonSerializerOptions
             {
                 WriteIndented = true,
-                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase
             });
 
             await _driveService.UploadJsonAsync(jsonContent);
