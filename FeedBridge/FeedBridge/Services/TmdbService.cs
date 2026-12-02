@@ -107,7 +107,7 @@ namespace FeedBridge.Services
                     return new TmdbMediaInfo(media.VoteAverage, media.GenreIds, titleInfo);
 
                 await _configInitTask;
-                var posterUrl = GetImageUrl(media.PosterPath);
+                var posterUrl = GetImageUrl(media.PosterPath) ?? _settings.DefaultNoPosterUrl;
                 var backdropUrl = GetImageUrl(media.BackdropPath);
 
                 return new TmdbMediaInfo(posterUrl, backdropUrl, media.VoteAverage, media.GenreIds, titleInfo);

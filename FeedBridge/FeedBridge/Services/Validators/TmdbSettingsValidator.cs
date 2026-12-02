@@ -9,7 +9,8 @@ namespace FeedBridge.Services.Validators
             var requiredSingleFields = new List<string>()
             {
                 nameof(config.ApiKey),
-                nameof(config.PrimaryLanguage)
+                nameof(config.PrimaryLanguage),
+                nameof(config.DefaultNoPosterUrl)
             };
 
             CheckSingleFields<TmdbSettings>(requiredSingleFields, config);
