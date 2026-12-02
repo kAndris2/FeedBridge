@@ -80,7 +80,10 @@ namespace FeedBridge.Services
                 }
 
                 if (media == null)
-                    throw new InvalidDataException($"No relevant media found in the whole collection! Checked pages: {currentPage}/{searchResult?.TotalPages}");
+                {
+                    _logger.LogWarning($"No relevant media found in the whole collection! Checked pages: {currentPage}/{searchResult?.TotalPages}");
+                    return null;
+                }
 
                 var mediaInfo = await CreateTmdbMediaInfo(media, category, year, title);
                 _mediaInfoCache.Add(title, mediaInfo);
@@ -194,9 +197,11 @@ namespace FeedBridge.Services
 
             if (relevantSearchResults == null || !relevantSearchResults.Any())
                 throw new InvalidDataException($"No relevant search result found by category '{category}'!");
-            
-            if (mediaType == MediaType.Movie && year != 0)
+
+            if (mediaType == MediaType.Movie)
             {
+                if (year == 0) return null;
+
                 var movies = relevantSearchResults.Cast<SearchMovie>();
 
                 var mediaByReleaseYear = movies
