@@ -15,7 +15,7 @@ namespace FeedBridge.Services
         private List<Genre> _movieGenres;
         private List<Genre> _tvGenres;
 
-        public async Task<List<ICatalogItem>> CreateCatalogItems(List<Item> items, int minimumMovieReleaseYearFilter)
+        public async Task<List<ICatalogItem>> CreateCatalogItems(List<Item> items)
         {
             _logger.LogInformation("Catalog item creation is about to start...");
 
@@ -26,7 +26,7 @@ namespace FeedBridge.Services
 
             foreach (var item in items)
             {
-                var catalogItem = await CreateCatalogItem(item, minimumMovieReleaseYearFilter);
+                var catalogItem = await CreateCatalogItem(item);
 
                 if (catalogItem == null) continue;
 
@@ -86,7 +86,7 @@ namespace FeedBridge.Services
             }
         }
 
-        private async Task<ICatalogItem?> CreateCatalogItem(Item item, int minimumMovieReleaseYearFilter)
+        private async Task<ICatalogItem?> CreateCatalogItem(Item item)
         {
             var category = GuessCategory(item.Category);
             var originalTitle = _rssItemPropExtractor.ExtractTitle(item.Title);
@@ -98,8 +98,6 @@ namespace FeedBridge.Services
                 {
                     var extractedReleaseYear = _rssItemPropExtractor.ExtractReleaseYear(item.Title);
                     _ = int.TryParse(extractedReleaseYear, out int releaseYear);
-
-                    if (releaseYear != 0 && releaseYear < minimumMovieReleaseYearFilter) return null;
 
                     var mediaInfo = await _tmdbService.SearchMultiAsync(originalTitle, category, releaseYear);
 
