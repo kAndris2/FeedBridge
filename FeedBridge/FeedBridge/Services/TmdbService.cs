@@ -104,10 +104,10 @@ namespace FeedBridge.Services
                     return new TmdbMediaInfo(media.VoteAverage, media.GenreIds, titleInfo);
 
                 await _configInitTask;
-                var posterUrl = _client.GetImageUrl("w500", media.PosterPath);
-                var backdropUrl = _client.GetImageUrl("w500", media.BackdropPath);
+                var posterUrl = GetImageUrl(media.PosterPath);
+                var backdropUrl = GetImageUrl(media.BackdropPath);
 
-                return new TmdbMediaInfo(posterUrl.AbsoluteUri, backdropUrl.AbsoluteUri, media.VoteAverage, media.GenreIds, titleInfo);
+                return new TmdbMediaInfo(posterUrl, backdropUrl, media.VoteAverage, media.GenreIds, titleInfo);
             }
             catch (Exception ex)
             {
@@ -208,6 +208,16 @@ namespace FeedBridge.Services
             }
 
             return relevantSearchResults.First();
+        }
+
+        private string? GetImageUrl(string? path)
+        {
+            if (string.IsNullOrEmpty(path)) return null;
+
+            var imageSize = "w500";
+            var uri = _client.GetImageUrl(imageSize, path);
+
+            return Path.HasExtension(uri.AbsoluteUri) ? uri.AbsoluteUri : null;
         }
     }
 }
