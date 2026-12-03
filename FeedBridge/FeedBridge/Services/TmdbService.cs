@@ -82,7 +82,10 @@ namespace FeedBridge.Services
                 if (media == null)
                 {
                     _logger.LogWarning($"No relevant media found in the whole collection! Checked pages: {currentPage}/{searchResult?.TotalPages}");
-                    return null;
+                    var onlyPosterMediaInfo = new TmdbMediaInfo(_settings.DefaultNoPosterUrl);
+                    _mediaInfoCache.Add(title, onlyPosterMediaInfo);
+
+                    return onlyPosterMediaInfo;
                 }
 
                 var mediaInfo = await CreateTmdbMediaInfo(media, category, year, title);
@@ -104,10 +107,10 @@ namespace FeedBridge.Services
                 var titleInfo = await GetTmdbMediaTitleInfo(media.Id, media.MediaType, originalTitle);
 
                 if (media.PosterPath == null)
-                    return new TmdbMediaInfo(media.VoteAverage, media.GenreIds, titleInfo);
+                    return new TmdbMediaInfo(_settings.DefaultNoPosterUrl, media.VoteAverage, media.GenreIds, titleInfo);
 
                 await _configInitTask;
-                var posterUrl = GetImageUrl(media.PosterPath) ?? _settings.DefaultNoPosterUrl;
+                var posterUrl = GetImageUrl(media.PosterPath);
                 var backdropUrl = GetImageUrl(media.BackdropPath);
 
                 return new TmdbMediaInfo(posterUrl, backdropUrl, media.VoteAverage, media.GenreIds, titleInfo);

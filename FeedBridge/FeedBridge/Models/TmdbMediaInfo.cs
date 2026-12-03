@@ -10,13 +10,11 @@ namespace FeedBridge.Models
         public TmdbMediaTitleInfo? TitleInfo { get; private set; } = titleInfo;
         public IList<int> GenreIds { get; private set; } = genreIds ?? [];
 
-        public TmdbMediaInfo(double rate, IList<int>? genreIds, TmdbMediaTitleInfo? titleInfo)
-            : this(null, null, rate, genreIds, titleInfo)
-        {
-            Rate = rate;
-            GenreIds = genreIds;
-            TitleInfo = titleInfo;
-        }
+        public TmdbMediaInfo(string posterUrl)
+            : this(posterUrl, null, 0, null, null) { }
+
+        public TmdbMediaInfo(string posterUrl, double rate, IList<int>? genreIds, TmdbMediaTitleInfo? titleInfo)
+            : this(posterUrl, null, rate, genreIds, titleInfo) { }
     }
 
     public class TmdbMediaTitleInfo

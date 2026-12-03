@@ -37,7 +37,10 @@ namespace FeedBridge.Services
 
                 stream.Position = 0;
 
-                return await JsonSerializer.DeserializeAsync<T[]>(stream)
+                return await JsonSerializer.DeserializeAsync<T[]>(stream, new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                })
                     ?? throw new JsonException($"Failed to deserialize storage file '{_storageInfo.FileId}'.");
             }
             catch (Exception ex)
