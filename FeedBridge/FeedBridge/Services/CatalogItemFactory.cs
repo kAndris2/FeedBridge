@@ -55,7 +55,7 @@ namespace FeedBridge.Services
 
         public IEnumerable<ICatalogItem> MergeCatalogItems(IEnumerable<ICatalogItem> items)
         {
-            foreach (var group in items.GroupBy(x => new { x.Category, x.OriginalTitle }))
+            foreach (var group in items.GroupBy(x => new { x.Category, OriginalTitle = x.OriginalTitle.ToUpperInvariant() }))
             {
                 var first = group.First();
 
