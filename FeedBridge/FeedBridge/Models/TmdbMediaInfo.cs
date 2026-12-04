@@ -19,8 +19,8 @@ namespace FeedBridge.Models
 
     public class TmdbMediaTitleInfo
     {
-        public string? PrimaryTitle { get; private set; }
-        public string? SecondaryTitle { get; private set; }
+        public string? PrimaryTitle { get; set; }
+        public string? SecondaryTitle { get; set; }
 
         public TmdbMediaTitleInfo(string originalTitle, string? primaryTitle, string? secondaryTitle)
         {
@@ -37,6 +37,9 @@ namespace FeedBridge.Models
                 SecondaryTitle = null;
             }
         }
+
+        public TmdbMediaTitleInfo(string originalTitle)
+            : this (null, originalTitle, null) { }
 
         [JsonConstructor]
         public TmdbMediaTitleInfo()

@@ -173,7 +173,7 @@ namespace FeedBridge.Services
 
         private TmdbMediaTitleInfo CreateTmdbMediaTitleInfo(List<Translation>? translations, string originalTitle)
         {
-            if (translations == null || translations.Count == 0) return null;
+            if (translations == null || translations.Count == 0) return new TmdbMediaTitleInfo(originalTitle);
 
             var primaryTitle = translations
                 .FirstOrDefault(t => t.Iso_639_1 == _settings.PrimaryLanguage)
