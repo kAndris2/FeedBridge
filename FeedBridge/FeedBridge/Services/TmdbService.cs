@@ -82,10 +82,7 @@ namespace FeedBridge.Services
                 if (media == null)
                 {
                     _logger.LogWarning($"No relevant media found in the whole collection! Checked pages: {currentPage}/{searchResult?.TotalPages}");
-                    var onlyPosterMediaInfo = new TmdbMediaInfo(_settings.DefaultNoPosterUrl);
-                    _mediaInfoCache.Add(title, onlyPosterMediaInfo);
-
-                    return onlyPosterMediaInfo;
+                    return GetBlankMediaInfo(title);
                 }
 
                 var mediaInfo = await CreateTmdbMediaInfo(media, category, year, title);
@@ -96,7 +93,7 @@ namespace FeedBridge.Services
             catch (Exception ex)
             {
                 _logger.LogWarning($"No media info found for this media '{title} - {year}'! - Ex.: {ex.Message}");
-                return null;
+                return GetBlankMediaInfo(title);
             }
         }
 
@@ -226,6 +223,14 @@ namespace FeedBridge.Services
             var uri = _client.GetImageUrl(imageSize, path);
 
             return Path.HasExtension(uri.AbsoluteUri) ? uri.AbsoluteUri : null;
+        }
+
+        private TmdbMediaInfo GetBlankMediaInfo(string title)
+        {
+            var onlyPosterMediaInfo = new TmdbMediaInfo(_settings.DefaultNoPosterUrl);
+            _mediaInfoCache.Add(title, onlyPosterMediaInfo);
+
+            return onlyPosterMediaInfo;
         }
     }
 }
