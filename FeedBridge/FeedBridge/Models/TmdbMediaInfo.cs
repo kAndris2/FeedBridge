@@ -25,7 +25,7 @@ namespace FeedBridge.Models
         public TmdbMediaTitleInfo(string originalTitle, string? primaryTitle, string? secondaryTitle)
         {
             PrimaryTitle = primaryTitle;
-            SecondaryTitle = secondaryTitle;
+            SecondaryTitle = string.IsNullOrEmpty(secondaryTitle) ? null : secondaryTitle;
 
             if (string.IsNullOrEmpty(PrimaryTitle))
             {

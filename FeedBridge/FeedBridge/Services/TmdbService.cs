@@ -118,53 +118,35 @@ namespace FeedBridge.Services
             }
         }
 
-        private async Task<TmdbMediaTitleInfo?> GetTmdbMediaTitleInfo(int mediaId, MediaType mediaType, string originalTitle)
+        private async Task<TmdbMediaTitleInfo> GetTmdbMediaTitleInfo(int mediaId, MediaType mediaType, string originalTitle)
         {
             try
             {
-                TmdbMediaTitleInfo? titleInfo = null;
+                var translations = await GetTranslations(mediaId, mediaType);
+                return CreateTmdbMediaTitleInfo(translations, originalTitle);
 
-                if (mediaType == MediaType.Movie)
-                {
-                    titleInfo = await GetMovieTitleInfo(mediaId, originalTitle);
-                }
-                else if (mediaType == MediaType.Tv)
-                {
-                    titleInfo = await GetTvShowTitleInfo(mediaId, originalTitle);
-                }
-
-                return titleInfo;
             }
             catch (Exception ex)
             {
                 _logger.LogWarning($"An error occured while fetching translations for media - {mediaId}! - Ex.: {ex.Message}");
-                return null;
+                return new TmdbMediaTitleInfo(originalTitle);
             }
         }
 
-        private async Task<TmdbMediaTitleInfo?> GetMovieTitleInfo(int mediaId, string originalTitle)
+        private async Task<List<Translation>?> GetTranslations(int mediaId, MediaType mediaType)
         {
             try
             {
-                var translations = (await _client.GetMovieTranslationsAsync(mediaId))?.Translations;
-                return CreateTmdbMediaTitleInfo(translations, originalTitle);
+                switch (mediaType)
+                {
+                    case MediaType.Movie: return (await _client.GetMovieTranslationsAsync(mediaId))?.Translations;
+                    case MediaType.Tv: return (await _client.GetTvShowTranslationsAsync(mediaId))?.Translations;
+                    default: throw new InvalidDataException("Unsupported media type!");
+                }
             }
             catch (Exception ex)
             {
-                throw new InvalidDataException($"No translations found for movie! - Ex.: {ex.Message}");
-            }
-        }
-
-        private async Task<TmdbMediaTitleInfo?> GetTvShowTitleInfo(int mediaId, string originalTitle)
-        {
-            try
-            {
-                var translations = (await _client.GetTvShowTranslationsAsync(mediaId))?.Translations;
-                return CreateTmdbMediaTitleInfo(translations, originalTitle);
-            }
-            catch (Exception ex)
-            {
-                throw new InvalidDataException($"No translations found for tv show! -  Ex.: {ex.Message}");
+                throw new InvalidDataException($"No translations found for media! - MediaType: {mediaType} | Ex.: {ex.Message}");
             }
         }
 
