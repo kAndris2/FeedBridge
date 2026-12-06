@@ -59,26 +59,21 @@ namespace FeedBridge.Services
             {
                 var first = group.First();
 
+                if (first is LanguageCatalogItem item)
+                {
+                    item.Language = MergeValues(
+                        group.OfType<LanguageCatalogItem>().Select(x => x.Language));
+                }
+
                 if (first is VideoCatalogItem video)
                 {
-                    video.Quality = string.Join(";",
-                        group
-                            .OfType<VideoCatalogItem>()
-                            .SelectMany(x => (x.Quality ?? "SD")
-                                .Split(';', StringSplitOptions.RemoveEmptyEntries))
-                            .Select(x => x.Trim())
-                            .Distinct(StringComparer.OrdinalIgnoreCase));
+                    video.Quality = MergeValues(
+                        group.OfType<VideoCatalogItem>().Select(x => x.Quality ?? "SD"));
 
                     if (first is SeriesCatalogItem series)
                     {
-                        series.Season = string.Join(";",
-                            group
-                                .OfType<SeriesCatalogItem>()
-                                .Where(x => !string.IsNullOrWhiteSpace(x.Season))
-                                .SelectMany(x => x.Season!
-                                    .Split(';', StringSplitOptions.RemoveEmptyEntries))
-                                .Select(x => x.Trim())
-                                .Distinct(StringComparer.OrdinalIgnoreCase));
+                        series.Season = MergeValues(
+                            group.OfType<SeriesCatalogItem>().Select(x => x.Season));
                     }
                 }
 
@@ -179,6 +174,17 @@ namespace FeedBridge.Services
             }
 
             return null;
+        }
+
+        private static string MergeValues(IEnumerable<string?> values)
+        {
+            return string.Join(";",
+                values
+                    .Where(x => !string.IsNullOrWhiteSpace(x))
+                    .SelectMany(x => x!.Split(';', StringSplitOptions.RemoveEmptyEntries))
+                    .Select(x => x.Trim())
+                    .Where(x => x.Length > 0)
+                    .Distinct(StringComparer.OrdinalIgnoreCase));
         }
     }
 }
