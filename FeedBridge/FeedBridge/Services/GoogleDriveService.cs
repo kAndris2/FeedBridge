@@ -113,9 +113,7 @@ namespace FeedBridge.Services
                     Parents = [_storageInfo.FolderId]
                 },
                 stream,
-                "application/json");
-
-            createRequest.Fields = "id";
+                "text/plain");
 
             await createRequest.UploadAsync();
 
@@ -128,9 +126,7 @@ namespace FeedBridge.Services
                 new Google.Apis.Drive.v3.Data.File(),
                 _storageInfo.FileId,
                 stream,
-                "application/json");
-
-            updateRequest.Fields = "id";
+                "text/plain");
 
             await updateRequest.UploadAsync();
 
