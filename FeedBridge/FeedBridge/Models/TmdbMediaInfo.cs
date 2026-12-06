@@ -2,18 +2,18 @@
 
 namespace FeedBridge.Models
 {
-    public class TmdbMediaInfo(string? posterUrl, string? backdropUrl, double rate, IList<int>? genreIds, TmdbMediaTitleInfo? titleInfo)
+    public class TmdbMediaInfo(string? posterUrl, string? backdropUrl, double rate, IList<int>? genreIds, TmdbMediaTitleInfo titleInfo)
     {
         public string? PosterUrl { get; private set; } = posterUrl;
         public string? BackdropUrl { get; private set; } = backdropUrl;
         public double Rate { get; private set; } = rate;
-        public TmdbMediaTitleInfo? TitleInfo { get; private set; } = titleInfo;
+        public TmdbMediaTitleInfo TitleInfo { get; private set; } = titleInfo;
         public IList<int> GenreIds { get; private set; } = genreIds ?? [];
 
-        public TmdbMediaInfo(string posterUrl)
-            : this(posterUrl, null, 0, null, null) { }
+        public TmdbMediaInfo(string posterUrl, TmdbMediaTitleInfo titleInfo)
+            : this(posterUrl, null, 0, null, titleInfo) { }
 
-        public TmdbMediaInfo(string posterUrl, double rate, IList<int>? genreIds, TmdbMediaTitleInfo? titleInfo)
+        public TmdbMediaInfo(string posterUrl, double rate, IList<int>? genreIds, TmdbMediaTitleInfo titleInfo)
             : this(posterUrl, null, rate, genreIds, titleInfo) { }
     }
 

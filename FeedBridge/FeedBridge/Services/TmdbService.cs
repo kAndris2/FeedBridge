@@ -227,7 +227,7 @@ namespace FeedBridge.Services
 
         private TmdbMediaInfo GetBlankMediaInfo(string title)
         {
-            var onlyPosterMediaInfo = new TmdbMediaInfo(_settings.DefaultNoPosterUrl);
+            var onlyPosterMediaInfo = new TmdbMediaInfo(_settings.DefaultNoPosterUrl, new TmdbMediaTitleInfo(title));
             _mediaInfoCache.Add(title, onlyPosterMediaInfo);
 
             return onlyPosterMediaInfo;
