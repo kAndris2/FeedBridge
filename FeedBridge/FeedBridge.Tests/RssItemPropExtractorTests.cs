@@ -12,6 +12,7 @@ namespace FeedBridge.Tests
         [InlineData("This.is.the.title.2024.BDRip.x264.Asd-Full", "This is the title")]
         [InlineData("This, is the title! 1080i", "This, is the title!")]
         [InlineData("District.9.2009.BDRip.XviD.Asd-Full", "District 9")]
+        [InlineData("Jack.Reacher.BD50", "Jack Reacher")]
         public void ExtractTitle_ReturnsTitleWithoutReleaseInformation(string input, string expected)
         {
             var result = _propExtractor.ExtractTitle(input);
