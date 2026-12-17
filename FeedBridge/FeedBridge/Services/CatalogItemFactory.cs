@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using System.Text.RegularExpressions;
+using Microsoft.Extensions.Logging;
 using TMDbLib.Objects.General;
 using FeedBridge.Enums;
 using FeedBridge.Interfaces;
@@ -55,7 +56,7 @@ namespace FeedBridge.Services
 
         public IEnumerable<ICatalogItem> MergeCatalogItems(IEnumerable<ICatalogItem> items)
         {
-            foreach (var group in items.GroupBy(x => new { x.Category, OriginalTitle = x.OriginalTitle.ToUpperInvariant() }))
+            foreach (var group in items.GroupBy(x => new { x.Category, OriginalTitle = NormalizeTitle(x.OriginalTitle) }))
             {
                 var first = group.First();
 
@@ -185,6 +186,11 @@ namespace FeedBridge.Services
                     .Select(x => x.Trim())
                     .Where(x => x.Length > 0)
                     .Distinct(StringComparer.OrdinalIgnoreCase));
+        }
+
+        private static string NormalizeTitle(string title)
+        {
+            return Regex.Replace(title.ToUpperInvariant(), @"[^\p{L}\p{N}]", string.Empty);
         }
     }
 }
